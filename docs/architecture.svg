@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="508" viewBox="0 0 1200 508">
+<title>BeeTek staffing cost pipeline</title>
+<desc>Airflow reads shifts from S3 and rates from GCS through Snowflake stages. Python joins by hospital, and a merge stores one row per shift in Snowflake.</desc>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 0 8Z" fill="#71dfcb"/></marker>
+<style>
+text{font-family:DejaVu Sans,sans-serif;fill:#f6fbff}
+.label{font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#71dfcb}
+.main{font-size:20px;font-weight:bold}
+.code{font-family:DejaVu Sans Mono,monospace;font-size:16px;fill:#c8def2}
+.hint{font-size:16px;fill:#c8def2}
+.line{fill:none;stroke:#71dfcb;stroke-width:2.5;marker-end:url(#a)}
+</style>
+</defs>
+<rect width="1200" height="508" fill="#0c2033" rx="20"/>
+<text x="38" y="43" class="label">BEETEK   /   DATA ENGINEERING</text>
+<text x="36" y="92" font-size="35" font-weight="bold">From hospital shifts to staffing costs</text>
+<rect x="278" y="125" width="884" height="307" rx="18" fill="#122e46" stroke="#355670"/>
+<text x="40" y="160" class="label">SOURCE FILES</text>
+<text x="304" y="160" class="label">AIRFLOW    /    MANUAL DAG RUN</text>
+<g fill="#1c405b">
+<rect x="38" y="188" width="204" height="97" rx="10"/>
+<rect x="38" y="310" width="204" height="97" rx="10"/>
+<rect x="304" y="188" width="250" height="97" rx="10"/>
+<rect x="304" y="310" width="250" height="97" rx="10"/>
+<rect x="892" y="221" width="244" height="154" rx="10"/>
+</g>
+<rect x="613" y="221" width="222" height="154" rx="10" fill="#154951" stroke="#71dfcb"/>
+<rect x="38" y="204" width="5" height="65" fill="#ffbd61"/>
+<rect x="38" y="326" width="5" height="65" fill="#80acff"/>
+<text x="58" y="228" class="main">Amazon S3</text><text x="58" y="258" class="code">shifts.csv</text>
+<text x="58" y="350" class="main">Google Cloud</text><text x="58" y="380" class="code">rates.csv</text>
+<text x="324" y="228" class="main">Extract shifts</text><text x="324" y="258" class="code">@LANDING</text>
+<text x="324" y="350" class="main">Extract rates</text><text x="324" y="380" class="code">@GCS_RATES</text>
+<text x="633" y="255" class="label">PYTHON</text><text x="633" y="294" class="main">Join by hospital</text>
+<text x="633" y="324" class="hint">Validate records</text><text x="633" y="350" class="hint">Hours × hourly rate</text>
+<text x="912" y="255" class="label">SNOWFLAKE</text><text x="912" y="294" class="main">Merge by shift ID</text>
+<text x="912" y="324" class="code">SHIFT_COSTS</text><text x="912" y="350" class="hint">One row per shift</text>
+<path class="line" d="M242 236H298"/><path class="line" d="M242 358H298"/>
+<path class="line" d="M554 236H580V266H607"/><path class="line" d="M554 358H580V330H607"/><path class="line" d="M835 297H886"/>
+<text x="40" y="478" class="label">SAMPLE RUN</text><text x="215" y="478" class="main">5 shifts</text><text x="390" y="478" class="main">4 hospitals</text><text x="615" y="478" class="main">40 hours</text><text x="890" y="478" class="main">CAD 1,710.00</text>
+</svg>

@@ -1,0 +1,38 @@
+-- SETUP TEMPLATE ONLY. Skip this file when the two stages already work.
+-- Copy to setup.local.sql and replace ALL angle-bracket placeholders locally.
+-- The stage URLs must end at the folder containing each CSV.
+-- Run each section separately with appropriate provisioning privileges.
+CREATE DATABASE IF NOT EXISTS ABY_S3_LAB;
+CREATE SCHEMA IF NOT EXISTS ABY_S3_LAB.PUBLIC;
+
+-- 1. Use a read-only AWS role and a dedicated GCS bucket.
+CREATE STORAGE INTEGRATION IF NOT EXISTS ABY_LAB_S3
+  TYPE = EXTERNAL_STAGE
+  STORAGE_PROVIDER = 'S3'
+  ENABLED = TRUE
+  STORAGE_AWS_ROLE_ARN = '<AWS_ROLE_ARN>'
+  STORAGE_ALLOWED_LOCATIONS = ('s3://<S3_BUCKET>/Test/');
+
+CREATE STORAGE INTEGRATION IF NOT EXISTS ABY_COST_GCS_INT
+  TYPE = EXTERNAL_STAGE
+  STORAGE_PROVIDER = 'GCS'
+  ENABLED = TRUE
+  STORAGE_ALLOWED_LOCATIONS = ('gcs://<GCS_BUCKET>/rates/');
+
+-- 2. Complete the IAM steps in docs/setup.md before continuing.
+DESC INTEGRATION ABY_LAB_S3;
+DESC INTEGRATION ABY_COST_GCS_INT;
+
+-- 3. Each CSV has one header line.
+CREATE STAGE IF NOT EXISTS ABY_S3_LAB.PUBLIC.LANDING
+  URL = 's3://<S3_BUCKET>/Test/'
+  STORAGE_INTEGRATION = ABY_LAB_S3
+  FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1);
+
+CREATE STAGE IF NOT EXISTS ABY_S3_LAB.PUBLIC.GCS_RATES
+  URL = 'gcs://<GCS_BUCKET>/rates/'
+  STORAGE_INTEGRATION = ABY_COST_GCS_INT
+  FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1);
+
+LIST @ABY_S3_LAB.PUBLIC.LANDING;
+LIST @ABY_S3_LAB.PUBLIC.GCS_RATES;
